@@ -1,0 +1,247 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>House Price Prediction</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #101d35, #243b55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #172b4d;
+            margin-bottom: 10px;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #26364a;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5dce5;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #315b91;
+            box-shadow: 0 0 5px rgba(49, 91, 145, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #172b4d, #315b91);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-left: 5px solid #28a745;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .result h2 {
+            color: #218838;
+            margin-bottom: 10px;
+        }
+
+        .result p {
+            font-size: 23px;
+            font-weight: bold;
+            color: #173d25;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 15px;
+            background: #ffe8e8;
+            border-left: 5px solid #dc3545;
+            color: #b02a37;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #888;
+            font-size: 12px;
+        }
+
+        @media(max-width: 500px) {
+            .container {
+                padding: 22px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>House Price Prediction</h1>
+
+    <p class="subtitle">
+        Enter your house details to predict its estimated price.
+    </p>
+
+    <form action="/" method="POST">
+
+        <div class="form-group">
+            <label>Area (Square Feet)</label>
+            <input type="number" name="area" placeholder="Enter house area" required>
+        </div>
+
+        <div class="form-group">
+            <label>Number of Bedrooms</label>
+            <input type="number" name="bedrooms" placeholder="Enter bedrooms" required>
+        </div>
+
+        <div class="form-group">
+            <label>Number of Bathrooms</label>
+            <input type="number" name="bathrooms" placeholder="Enter bathrooms" required>
+        </div>
+
+        <div class="form-group">
+            <label>House Age (Years)</label>
+            <input type="number" name="age" placeholder="Enter house age" required>
+        </div>
+
+        <div class="form-group">
+            <label>Location</label>
+            <select name="location" required>
+                <option value="">Select Location</option>
+                <option value="Urban">Urban</option>
+                <option value="Suburban">Suburban</option>
+                <option value="Rural">Rural</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Distance from City Center (KM)</label>
+            <input type="number" step="any" name="distance"
+                   placeholder="Enter distance" required>
+        </div>
+
+        <div class="form-group">
+            <label>Garage</label>
+            <select name="garage" required>
+                <option value="">Select Option</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Swimming Pool</label>
+            <select name="pool" required>
+                <option value="">Select Option</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Garden</label>
+            <select name="garden" required>
+                <option value="">Select Option</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+
+        <button type="submit">
+            Predict House Price
+        </button>
+
+    </form>
+
+    {% if prediction is defined %}
+    <div class="result">
+        <h2>Prediction Result</h2>
+        <p>₹{{ "{:,.2f}".format(prediction|float) }}</p>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        HOUSE PRICE PREDICTION PROJECT
+        <br><br>
+        Python | Flask | Machine Learning
+    </div>
+
+</div>
+
+</body>
+</html>
